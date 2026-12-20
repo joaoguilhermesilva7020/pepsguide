@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1013">
+  <meta name="description" content="PepsGuide — biblioteca digital de referência sobre peptídeos, mecanismos, contexto científico e segurança.">
+  <title>PepsGuide — Biblioteca de Peptídeos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view-link="overview" aria-label="PepsGuide início">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>PEPS<span>GUIDE</span></strong><small>SCIENCE REFERENCE</small></span>
+      </a>
+      <div class="sidebar-label">EXPLORAR</div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>Visão geral</span><kbd>01</kbd></button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">⌕</span><span>Biblioteca</span><kbd>02</kbd></button>
+        <button class="nav-item" data-view="categories"><span class="nav-icon">▦</span><span>Categorias</span><kbd>03</kbd></button>
+        <button class="nav-item" data-view="calculator"><span class="nav-icon">∑</span><span>Calculadora</span><kbd>04</kbd></button>
+        <button class="nav-item" data-view="fundamentals"><span class="nav-icon">◈</span><span>Fundamentos</span><kbd>05</kbd></button>
+        <button class="nav-item" data-view="sources"><span class="nav-icon">▤</span><span>Fontes & método</span><kbd>06</kbd></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-orb"></span>
+          <div><strong>Biblioteca em evolução</strong><p>Conteúdo organizado a partir dos documentos de referência.</p></div>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span> BASE DOCUMENTAL · V1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>PEPSGUIDE</span><i>/</i><strong id="breadcrumb-current">Visão geral</strong></div>
+        <div class="topbar-actions">
+          <span class="topbar-status"><span class="status-dot"></span> BIBLIOTECA DIGITAL</span>
+          <button class="icon-button" id="top-search-focus" aria-label="Ir para pesquisa" title="Pesquisar">⌕</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="hero-section">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> GUIA DIGITAL DE REFERÊNCIA <span class="eyebrow-index">01 — 08</span></div>
+            <h1>Conhecimento em<br><em>peptídeos.</em> Sem ruído.</h1>
+            <p class="hero-lead">Uma biblioteca organizada para explorar moléculas, mecanismos biológicos, contexto de pesquisa e informações de segurança — com rastreabilidade até as fontes.</p>
+            <div class="hero-search">
+              <span class="search-symbol">⌕</span>
+              <input id="hero-search" type="search" placeholder="Pesquise por nome, composto ou mecanismo..." autocomplete="off">
+              <kbd>ENTER ↵</kbd>
+            </div>
+            <div class="hero-meta"><span><i class="mini-dot"></i> Pesquisa por nome e sinônimos</span><span>Atualizado em 20 dez 2026</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-grid"></div>
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+            <div class="molecule-core"><span class="core-ring"></span><span class="core-light"></span><b>PG</b></div>
+            <span class="atom atom-a"></span><span class="atom atom-b"></span><span class="atom atom-c"></span><span class="atom atom-d"></span>
+            <span class="bond bond-a"></span><span class="bond bond-b"></span><span class="bond bond-c"></span>
+            <div class="art-caption"><span class="caption-line"></span><span>MOLECULAR<br>REFERENCE SYSTEM</span><small>01 / 08</small></div>
+            <div class="art-glass glass-one"></div><div class="art-glass glass-two"></div>
+          </div>
+          <div class="hero-bottom">
+            <div class="hero-stat"><strong>77<span>+</span></strong><small>COMPOSTOS INDEXADOS</small></div>
+            <div class="hero-stat"><strong>08</strong><small>GRANDES CATEGORIAS</small></div>
+            <div class="hero-stat"><strong>03</strong><small>DOCUMENTOS-BASE</small></div>
+            <div class="hero-bottom-note">UMA LEITURA MAIS CLARA DA CIÊNCIA PEPTÍDICA <span>↗</span></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow">NAVEGAÇÃO CURADA <span class="eyebrow-index">/ 01</span></div><h2>Explore por categoria</h2></div>
+          <button class="text-link" data-view-link="categories">Ver todas as categorias <span>↗</span></button>
+        </div>
+        <div class="category-grid" id="overview-categories"></div>
+
+        <div class="section-heading featured-heading">
+          <div><div class="eyebrow">SELEÇÃO DA BIBLIOTECA <span class="eyebrow-index">/ 02</span></div><h2>Fichas em destaque</h2><p class="section-subtitle">Uma amostra dos compostos com informações estruturadas nos documentos.</p></div>
+          <button class="text-link" data-view-link="library">Abrir biblioteca completa <span>↗</span></button>
+        </div>
+        <div class="peptide-grid" id="featured-grid"></div>
+
+        <div class="safety-strip">
+          <div class="safety-icon">✳</div>
+          <div><strong>Informação não é prescrição.</strong><p>Os materiais reúnem contextos clínicos, pré-clínicos e investigacionais. A presença de um protocolo em um documento não comprova eficácia, segurança ou adequação para uma pessoa.</p></div>
+          <button class="text-link" data-view-link="sources">Entenda o método <span>↗</span></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="page-intro">
+          <div class="eyebrow">CATÁLOGO CIENTÍFICO <span class="eyebrow-index">/ 02</span></div>
+          <h1>Biblioteca de <em>peptídeos.</em></h1>
+          <p>Explore os compostos indexados nos materiais de referência. Pesquise, filtre e abra cada ficha para consultar o que está documentado.</p>
+        </div>
+        <div class="library-toolbar">
+          <div class="library-search"><span>⌕</span><input id="library-search" type="search" placeholder="Buscar peptídeo, alias ou palavra-chave..."><kbd>/</kbd></div>
+          <select id="category-filter" aria-label="Filtrar por categoria"><option value="all">Todas as categorias</option></select>
+          <select id="status-filter" aria-label="Filtrar por conteúdo"><option value="all">Todos os registros</option><option value="detailed">Ficha com conteúdo</option><option value="index">Índice de referência</option></select>
+          <button class="filter-reset" id="clear-filters">Limpar filtros</button>
+        </div>
+        <div class="results-line"><span id="result-count">77 COMPOSTOS</span><span>ORDENADO ALFABETICAMENTE <i>·</i> FONTE: 3 DOCUMENTOS</span></div>
+        <div class="peptide-grid" id="peptide-grid"></div>
+        <div class="empty-state hidden" id="empty-state"><div>⌕</div><h3>Nenhum composto encontrado</h3><p>Tente outro termo ou remova algum filtro.</p></div>
+      </section>
+
+      <section class="view" id="view-categories">
+        <div class="page-intro">
+          <div class="eyebrow">MAPA TEMÁTICO <span class="eyebrow-index">/ 03</span></div>
+          <h1>Explore por <em>território.</em></h1>
+          <p>Os oito blocos seguem a organização temática do handbook visual, mantendo a estrutura original do documento.</p>
+        </div>
+        <div class="category-list-grid" id="all-categories"></div>
+      </section>
+
+      <section class="view" id="view-calculator">
+        <div class="page-intro">
+          <div class="eyebrow">FERRAMENTA EDUCACIONAL <span class="eyebrow-index">/ 04</span></div>
+          <h1>Matemática de <em>concentração.</em></h1>
+          <p>Uma demonstração interativa da relação entre massa e volume, baseada no capítulo de cálculos do guia técnico.</p>
+        </div>
+        <div class="calculator-layout">
+          <div class="calculator-card">
+            <div class="calc-topline"><span class="calc-tag">CALCULADORA 01</span><span class="calc-live"><i></i> CÁLCULO EM TEMPO REAL</span></div>
+            <h2>Concentração massa / volume</h2>
+            <p class="calc-description">Informe uma quantidade de massa e um volume apenas para explorar a relação matemática entre as duas grandezas.</p>
+            <div class="calc-fields">
+              <label>Quantidade de massa <div class="field-combo"><input id="mass-value" type="number" min="0" step="any" value="10"><select id="mass-unit"><option value="mg">mg</option><option value="g">g</option><option value="mcg">µg</option></select></div></label>
+              <div class="field-divider">÷</div>
+              <label>Volume de referência <div class="field-combo"><input id="volume-value" type="number" min="0" step="any" value="2"><span class="static-unit">mL</span></div></label>
+            </div>
+            <div class="calc-result">
+              <span class="result-label">CONCENTRAÇÃO MATEMÁTICA</span>
+              <div class="result-main"><strong id="result-mgml">5,00</strong><span>mg/mL</span></div>
+              <div class="result-secondary"><span id="result-mcgml">5.000,00 µg/mL</span><span class="result-divider">·</span><span id="result-ratio">5 mg em cada 1 mL</span></div>
+            </div>
+            <div class="calc-formula"><span>FÓRMULA</span><code>concentração = massa ÷ volume</code><button id="copy-formula" title="Copiar fórmula">⧉</button></div>
+            <button class="calc-reset" id="reset-calc">↺ Restaurar exemplo</button>
+          </div>
+          <aside class="calc-aside">
+            <div class="aside-number">01 <span>/ 02</span></div>
+            <h3>Como interpretar</h3>
+            <p>O resultado expressa a quantidade de massa por unidade de volume. A ferramenta converte automaticamente entre mg e µg.</p>
+            <div class="conversion-row"><span>1 grama</span><strong>1.000 mg</strong></div>
+            <div class="conversion-row"><span>1 miligrama</span><strong>1.000 µg</strong></div>
+            <div class="conversion-row"><span>1 litro</span><strong>1.000 mL</strong></div>
+            <div class="calc-warning"><span>!</span><div><strong>Limite desta ferramenta</strong><p>Este módulo não calcula dose, volume de aplicação, unidades de seringa, diluente apropriado, estabilidade ou validade. Não use o resultado para preparar ou administrar substâncias.</p></div></div>
+          </aside>
+        </div>
+        <div class="reference-note"><span>FONTE DOCUMENTAL</span><p>O capítulo 3 de <i>Peptídeos — Saúde e Performance</i> apresenta a relação entre massa, volume e concentração. A ferramenta digital foi intencionalmente limitada à conversão matemática de concentração.</p></div>
+      </section>
+
+      <section class="view" id="view-fundamentals">
+        <div class="page-intro">
+          <div class="eyebrow">BASE CONCEITUAL <span class="eyebrow-index">/ 05</span></div>
+          <h1>Fundamentos e <em>contexto.</em></h1>
+          <p>Conceitos organizados a partir do guia técnico. São pontos de leitura, não instruções de manipulação ou uso.</p>
+        </div>
+        <div class="fundamentals-grid">
+          <article class="fundamental-card wide"><span class="fundamental-index">01 / ESTRUTURA</span><div class="fundamental-symbol">⌬</div><h3>O que são peptídeos bioativos?</h3><p>O documento descreve peptídeos como cadeias curtas de aminoácidos que podem atuar como mensageiros biológicos, interagindo com receptores específicos. O texto relaciona esses sinais a processos regenerativos, metabólicos, anti-inflamatórios e endócrinos.</p><small>FONTE · SAÚDE E PERFORMANCE, PÁGINAS 2–3</small></article>
+          <article class="fundamental-card"><span class="fundamental-index">02 / FORMULAÇÃO</span><div class="fundamental-symbol">◌</div><h3>Liofilização</h3><p>O guia apresenta a liofilização como um processo de secagem a frio usado para preservar a estrutura do material. A estabilidade depende das condições específicas de armazenamento e do composto.</p><small>FONTE · SAÚDE E PERFORMANCE, PÁGINA 4</small></article>
+          <article class="fundamental-card"><span class="fundamental-index">03 / ESTABILIDADE</span><div class="fundamental-symbol">⌁</div><h3>Integridade molecular</h3><p>O documento destaca luz, temperatura e agitação como fatores que podem afetar a integridade de soluções peptídicas. Os parâmetros não devem ser generalizados sem consultar a documentação técnica específica.</p><small>FONTE · SAÚDE E PERFORMANCE, PÁGINAS 6–8</small></article>
+          <article class="fundamental-card"><span class="fundamental-index">04 / BIOLOGIA</span><div class="fundamental-symbol">⟡</div><h3>Mecanismos são específicos</h3><p>Os fichários ilustram diferentes famílias de sinalização, como GLP-1, GIP, glucagon, GHRH, grelina e MC4. Compostos de uma mesma categoria podem ter mecanismos e perfis distintos.</p><small>FONTE · PEPS, BLOCOS 1–8</small></article>
+          <article class="fundamental-card wide caution-card"><span class="fundamental-index">05 / LEITURA CRÍTICA</span><div class="fundamental-symbol">✳</div><h3>O contexto da evidência importa.</h3><p>Os documentos incluem referências a estudos humanos, estudos animais, dados pré-clínicos, uso investigacional e relatos anedóticos. Essas categorias não são equivalentes. Uma dose ou protocolo escrito em um PDF não deve ser interpretado como recomendação clínica nem como validação de eficácia.</p><small>FONTE · OBSERVAÇÕES DISTRIBUÍDAS NOS TRÊS DOCUMENTOS</small></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-sources">
+        <div class="page-intro">
+          <div class="eyebrow">TRANSPARÊNCIA EDITORIAL <span class="eyebrow-index">/ 06</span></div>
+          <h1>Fontes, método e <em>limites.</em></h1>
+          <p>Esta biblioteca foi concebida para organizar os materiais enviados, preservando a origem e o contexto de cada informação.</p>
+        </div>
+        <div class="source-list" id="source-list"></div>
+        <div class="method-grid">
+          <article><span>01</span><h3>Fidelidade documental</h3><p>As fichas resumem o que aparece nos arquivos. Quando uma informação não está presente ou não foi extraída, ela não é preenchida por suposição.</p></article>
+          <article><span>02</span><h3>Contexto separado</h3><p>Informações de bula, investigação, estudos pré-clínicos e relatos de uso são apresentadas como contextos diferentes, conforme a redação disponível nas fontes.</p></article>
+          <article><span>03</span><h3>Sem prescrição</h3><p>O site não recomenda peptídeos, doses, ciclos, combinações, vias de administração ou esquemas de aplicação.</p></article>
+        </div>
+        <div class="legal-panel"><div class="legal-mark">!</div><div><strong>Importante — natureza informativa</strong><p>O primeiro PDF declara expressamente que seu conteúdo é exclusivamente informativo e não habilita ninguém a prescrever, manipular ou utilizar substâncias de forma experimental. O PepsGuide mantém essa distinção. A biblioteca não substitui avaliação profissional, bula oficial, estudos científicos originais ou normas sanitárias aplicáveis.</p></div></div>
+      </section>
+
+      <footer class="app-footer"><span>PEPSGUIDE <i>·</i> SCIENCE REFERENCE</span><span>CONHECIMENTO COM CONTEXTO <b>✳</b></span><span>© 2026</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="detail-backdrop">
+    <article class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="modal-close" id="close-detail" aria-label="Fechar ficha">×</button>
+      <div id="detail-content"></div>
+    </article>
+  </div>
+</body>
+</html>
